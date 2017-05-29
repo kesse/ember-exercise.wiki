@@ -25,10 +25,34 @@ Verifiera att sidan finns genom att gå till http://localhost:4200/messages
 Om sidan finns så står det Welcome to Ember, om den inte finns är sidan vit.
 
 ## 3. Lägg till en länk till messages från indexsidan.
-* Skapa filen index.hbs i /app/templates
-* Lägga in en länk med hjälp av link-to 
+Ändra texten i applications.hbs till vad du vill kalla din sida, tex: Mmail  
+Skapa filen index.hbs i /app/templates  
+Lägga in en länk med hjälp av link-to  
 
     {{#link-to 'messages'}}Meddelanden{{/link-to}}
 
-* Verifiera att länk fungerar genom att gå till http://localhost:4200 och klicka på länken
+Verifiera att länk fungerar genom att gå till http://localhost:4200 och klicka på länken
 
+## 4. Lista meddelanden
+Öppna /app/routes/messages.js  
+Lägg till en model
+
+    model() {
+     return [{
+       id: 1,
+       title: 'Hej'
+     },{
+       id: 2,
+       title: 'Vad bra det går'
+     }]
+    }
+
+Lista meddelanden med {{#each  
+Öppna /app/templates/messages.hbs  
+Skriva ut alla rubriker på meddelanden i en lista.
+
+    <ul>
+    {{#each model as |message|}}
+      <li>{{message.title}}</li>
+    {{/each}}
+    </ul>
