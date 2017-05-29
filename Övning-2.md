@@ -108,3 +108,17 @@ Lägga till meddelande-id:t i rubriken på meddelandet när det visas.
     }
 
 Nu kan man se att det står Hej 1, respektive Hej 2 när man klickar på de olika meddelanden.
+
+## 7. Läsa in meddelande via ajax
+
+Öppna routern till messages och ändra modellen till
+
+    model() {
+     return $.getJSON('/api/messages');
+    }
+
+och message routern
+
+    model(params) {
+     return $.getJSON('/api/messages/' + params.message_id)
+    }
