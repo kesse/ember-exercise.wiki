@@ -56,3 +56,55 @@ Skriva ut alla rubriker på meddelanden i en lista.
       <li>{{message.title}}</li>
     {{/each}}
     </ul>
+
+## 5. Visa ett meddelande
+Skapa routen  
+
+    ember g route messages/message
+
+Öppna routern för message och lägg till
+
+    model() {
+     return {
+       id: 1,
+       title: 'Hej',
+       body: 'Mitt första meddelande'
+     }
+    }
+
+Uppdatera template filen så den visar meddelandet
+
+    <h3>{{model.title}}</h3>
+    <p>{{model.body}}</p>
+
+
+Testa genom att gå till http://localhost:4200/messages/message och se att meddelandet syns.
+
+Uppdatera listan av meddelanden så varje meddelande går till message sidan.
+
+    {{#link-to 'messages.message'}}{{message.title}}{{/link-to}}
+
+## 6. Lägga till meddelande id:t till urlen
+Som vi såg i steg 5 så var urlen samma till alla meddelanden och vi visade upp samma meddelande.  
+Ett steg på vägen mot att visa olika meddelanden är att ha olika urler per meddelande. Man skulle kunna skapa upp en route per meddelande, men det fungerar inte så bra om det är ett dynamiskt innehåll. Därför finns det stöd för routeparametrar.
+  
+Öppna /app/router.js  
+Lägg till {path: ':message_id'} på message routen  
+
+För att länkarna ska gå till respektive meddelande så behöver man lägga till message.id i link-to helpern.
+
+    {{#link-to 'messages.message' message.id}}{{message.title}}{{/link-to}}
+
+Nu har vi urler som är unika per meddelande, men vi visar fortfarande samma text. 
+Lägga till meddelande-id:t i rubriken på meddelandet när det visas.
+Öppna routern /app/routes/messages/message.js och uppdatera model() enligt
+
+    model(params) {
+     return {
+       id: 1,
+       title: 'Hej ' + params.message_id,
+       body: 'Mitt första meddelande'
+     }
+    }
+
+Nu kan man se att det står Hej 1, respektive Hej 2 när man klickar på de olika meddelanden.
