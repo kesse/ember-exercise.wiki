@@ -1,0 +1,34 @@
+#  Mål
+Målet med övningen är att få en förståelse hur de olika delarna hänger ihop.
+
+# Resultat
+Kommer att bli en enkel ember-applikation som kan lista meddelanden och gå in på ett specifikt meddelande och se mer information.
+
+# Steg
+## 1. Förberedelse
+Checka ut koden och kör 
+
+    npm install && bower install
+
+Starta ember 
+
+    ember server
+
+Öppna sidan http://localhost:4200 i din webbläsare
+
+## 2. Messages sidan
+Skapa upp messages sidan som ska visa en lista av alla meddelanden
+
+    ember g route messages
+
+Verifiera att sidan finns genom att gå till http://localhost:4200/messages  
+Om sidan finns så står det Welcome to Ember, om den inte finns är sidan vit.
+
+## 3. Lägg till en länk till messages från indexsidan.
+* Skapa filen index.hbs i /app/templates
+* Lägga in en länk med hjälp av link-to 
+
+    {{#link-to 'messages'}}Meddelanden{{/link-to}}
+
+* Verifiera att länk fungerar genom att gå till http://localhost:4200 och klicka på länken
+
