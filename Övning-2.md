@@ -114,11 +114,11 @@ Nu kan man se att det står Hej 1, respektive Hej 2 när man klickar på de olik
 Öppna routern till messages och ändra modellen till
 
     model() {
-     return $.getJSON('/api/messages');
+     return Ember.$.getJSON('/api/messages');
     }
 
 och message routern
 
     model(params) {
-     return $.getJSON('/api/messages/' + params.message_id)
+     return Ember.$.getJSON('/api/messages/' + params.message_id)
     }
