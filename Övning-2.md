@@ -122,3 +122,38 @@ och message routern
     model(params) {
      return Ember.$.getJSON('/api/messages/' + params.message_id)
     }
+
+## 8. Lägga till en controller
+Vi har nu gjort så vi hämtar data och visa den. För det krävs bara en route och en template, men vill man göra något mer avancerat så behövs även en controller som kan hantera tex knapp tryck.  
+Nästa steg är att skapa upp en controller för message sidan.
+
+    ember g controller messages/message 
+
+Vi ska göra så att man kan gömma och visa bodyn på ett meddelande med hjälp av en knapp.  
+För det behöver vi spara om bodyn ska synas i en property.  
+Lägg till propertyn `showBody` i controllen
+
+    export default Ember.Controller.extend({
+      showBody: true
+    });
+
+För att det ska göra någon skillnad så behöver vi använda den i templaten.
+Så uppdatera templaten för message 
+
+    {{#if showBody}}
+      <p>{{model.body}}</p>
+    {{/if}}
+
+Nu har vi logiken för att kunna gömma texten men inget sätt för användaren att göra det.
+Lägg till en knapp i templaten för att visa/gömma bodyn
+
+    <button {{action 'toggleBody'}}>Göm/visa bodyn</button>
+
+Just nu finns det ingen logik i controllen som hanterar knapptryckningen.
+Genom att lägga till actions och en metod med samma namn som det står på knappen kan vi köra kod när användaren klickar.
+
+    actions: {
+      toggleBody() {
+        this.toggleProperty('showBody');
+      }
+    }
