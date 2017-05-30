@@ -33,3 +33,21 @@ DS.hasMany
 Tip: glöm inte att sätta {async: true} på relationerna.
 
 ## 4 Visa kommentarer
+
+Lista kommentarer under bodyn när man visar ett meddelande.
+
+
+    Kommentarer:
+    {{#each model.comments as |comment|}}
+      <div>{{comment.text}}</div>
+    {{/each}}
+
+
+## 5 Vem som har skrivit kommentaren
+
+I svaret från /api/comments så kommer även det med vilken användare som har skrivit kommentaren.  
+Visa det i samband med kommentaren.
+
+## 6 Computed properties
+
+Användaren har ett för och efternamn. För att vi alltid ska visa det likadant så är det smidigt att skapa en computed property för detta i modellen.
