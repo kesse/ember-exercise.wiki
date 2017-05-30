@@ -31,8 +31,27 @@ Skapa en controller som har en action som sparar modellen. För att spara modell
 
 Då kommer ember-data att spara modellen till backend, om den är ny blir det en post request, om man har uppdaterat blir det en put request. Ember-data håller koll på det åt en.
 
-## 5 Ta bort ett meddelande
+## 5 Ändra meddelanden
 
-    this.get('model').destroyRecord();
+Skapa en ny route som är messages/message/change
+
+Lägg till en länk på sidan där meddelandet visas som går till change sidan.
+
+För att inte behöva skapa upp samma template igen så kan du göra följande
+
+    renderTemplate() {
+      this.render('messages/new');
+    },
+
+
+## 6 Ta bort ett meddelande
+
+Lägg till en knapp i listan av meddelanden som har en action som tar bort ett meddelande.
+
+    <button {{action 'deleteMessage' message}}>ta bort</button>
+
+I actionen gör du följande.
+
+    message.destroyRecord();
 
  
