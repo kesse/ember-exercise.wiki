@@ -26,6 +26,7 @@ Använda input-helpern för att skapa upp ett formulär där man fyller i title 
      {{input value=model.title }}
      {{textarea value=model.body}}
 
+Dokumentation: https://guides.emberjs.com/v1.13.0/templates/input-helpers/
 
 ## 4 Spara modellen
 Skapa en controller som har en action som sparar modellen. För att spara modellen gör man enklast 
