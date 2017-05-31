@@ -29,8 +29,8 @@ Uppdatera messages och skapa modeller som motsvara vad apierna returnerar.
     ember g model user
     ember g model comment
 
-Lägg till fälten som i modellerna som finns i apit
-text Comment  
+Lägg till fälten som i modellerna som finns i apit  
+Tex: Comment  
 
      text: DS.attr('string')
 
@@ -40,6 +40,10 @@ DS.belongsTo
 DS.hasMany  
 
 Tip: glöm inte att sätta {async: true} på relationerna.
+
+Tex: messages relation till user
+
+    user: DS.belongsTo('user', {async: true})
 
 ## 4 Visa kommentarer
 
