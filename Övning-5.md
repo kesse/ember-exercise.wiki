@@ -74,7 +74,7 @@ Skapa en ny route som är messages/message/change
 
 Lägg till en i listan av meddelanden som går till change sidan.
 
-    {{#link-to messages.message.change message.id}}Ändra{{/link-to}}
+    {{#link-to 'messages.message.change' message.id}}Ändra{{/link-to}}
 
 Kopiera templaten från new.
 
