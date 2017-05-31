@@ -27,10 +27,23 @@ Listan med users behöver konverteras till formatet
 Detta görs enklast i controllen som en computed property
 
 
-## 4 Gör om listan med kommentarer till en tabell.
+## 4 Installera tabellen
 
 Installera addonen
 
     ember install ember-models-table
 
 Dokumentation: http://onechiporenko.github.io/ember-models-table/
+
+I dokumentationen står det att den är beroende av bootstrap.
+
+    ember install ember-bootstrap@0.11
+
+Dokumentation: https://simonihmig.github.io/ember-bootstrap/api/
+
+Vi kan inte köra senaste versionen av ember-bootstrap eftersom den kräver en nyare version av ember.
+
+
+## 5 Ändra om listan med kommentarer till en tabell
+
+
