@@ -85,7 +85,7 @@ För att inte behöva skapa upp samma template igen så kan du göra följande i
 Hämta modellen från parent
 
     model() {
-      this.modelFor('messages.message');
+      return this.modelFor('messages.message');
     }
 
 Återanvänder controllen
