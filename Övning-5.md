@@ -76,11 +76,7 @@ Lägg till en i listan av meddelanden som går till change sidan.
 
     {{#link-to messages.message.change message.id}}Ändra{{/link-to}}
 
-För att inte behöva skapa upp samma template igen så kan du göra följande i routern
-
-    renderTemplate() {
-      this.render('messages/new');
-    },
+Kopiera templaten från new.
 
 Hämta modellen från parent
 
@@ -88,12 +84,12 @@ Hämta modellen från parent
       return this.modelFor('messages.message');
     }
 
-Återanvänder controllen
+Lägg till actionen i routern
 
-    controllerName: 'messages.message.new'
-
-    setupController: function(controller, model) {
-        this.controllerFor('message.message.new').set('model', model);
+    actions: {
+      save() {
+        this.get('model').save();
+      }
     }
 
 
