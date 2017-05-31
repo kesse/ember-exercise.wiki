@@ -72,9 +72,9 @@ Skapa en ny route som är messages/message/change
 
     ember g route messages/message/change
 
-Lägg till en länk på sidan där meddelandet visas som går till change sidan.
+Lägg till en i listan av meddelanden som går till change sidan.
 
-    {{#link-to messages.message.change model.id}}Ändra{{/link-to}}
+    {{#link-to messages.message.change message.id}}Ändra{{/link-to}}
 
 För att inte behöva skapa upp samma template igen så kan du göra följande i routern
 
