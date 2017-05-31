@@ -54,6 +54,10 @@ För att de ska fungera att spara behövs det även en action i controllen
 
 ## 5 Ta bort ett meddelande
 
+Skapa en controller till meddelande listan
+
+    ember g controller messages
+
 Lägg till en knapp i listan av meddelanden som har en action som tar bort ett meddelande.
 
     <button {{action 'deleteMessage' message}}>ta bort</button>
