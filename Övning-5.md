@@ -52,20 +52,7 @@ För att de ska fungera att spara behövs det även en action i controllen
       }
     }
 
-## 5 Ändra meddelanden
-
-Skapa en ny route som är messages/message/change
-
-Lägg till en länk på sidan där meddelandet visas som går till change sidan.
-
-För att inte behöva skapa upp samma template igen så kan du göra följande
-
-    renderTemplate() {
-      this.render('messages/new');
-    },
-
-
-## 6 Ta bort ett meddelande
+## 5 Ta bort ett meddelande
 
 Lägg till en knapp i listan av meddelanden som har en action som tar bort ett meddelande.
 
@@ -74,5 +61,32 @@ Lägg till en knapp i listan av meddelanden som har en action som tar bort ett m
 I actionen gör du följande.
 
     message.destroyRecord();
+
+## 6 Ändra meddelanden
+
+Skapa en ny route som är messages/message/change
+
+    ember g route messages/message/change
+
+Lägg till en länk på sidan där meddelandet visas som går till change sidan.
+
+    {{#link-to messages.message.change model.id}}Ändra{{/link-to}}
+
+För att inte behöva skapa upp samma template igen så kan du göra följande i routern
+
+    renderTemplate() {
+      this.render('messages/new');
+    },
+
+Hämta modellen från parent
+
+    model() {
+      this.modelFor('messages.message');
+    }
+
+
+
+
+
 
  
