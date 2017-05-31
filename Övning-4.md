@@ -64,3 +64,7 @@ Visa det i samband med kommentaren.
 ## 6 Computed properties
 
 Användaren har ett för och efternamn. För att vi alltid ska visa det likadant så är det smidigt att skapa en computed property för detta i modellen.
+
+    Ember.computed('firstName', 'lastName', function() {
+      return this.get('firstName') + ' ' + this.get('lastName');
+    })
