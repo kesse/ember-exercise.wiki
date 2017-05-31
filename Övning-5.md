@@ -31,6 +31,23 @@ Skapa en controller som har en action som sparar modellen. För att spara modell
 
 Då kommer ember-data att spara modellen till backend, om den är ny blir det en post request, om man har uppdaterat blir det en put request. Ember-data håller koll på det åt en.
 
+Skapa en controller för new sidan
+
+    ember g controller messages/new
+
+
+Vi behöver ha en spara knapp 
+
+    <button {{action 'save'}}>Spara</button>
+
+För att de ska fungera att spara behövs det även en action i controllen
+
+    actions: {
+      save() {
+        // Spara modellen
+      }
+    }
+
 ## 5 Ändra meddelanden
 
 Skapa en ny route som är messages/message/change
