@@ -11,17 +11,20 @@ Först behöver vi skapa en ny route där vi ska visa formuläret.
 
     ember g route messages/new
 
-## 2 Skapa upp ett formulär
-
-Använda input-helpern för att skapa upp ett formulär där man fyller i title och body.
-
-## 3 Skapa modellen
+## 2 Skapa modellen
 
 För att ember-data ska kunna veta om att det finns ett nytt meddelande så finns det en metod som heter createRecord som skapar en ny instance av en model.
 
     this.store.createRecord('message', {});
 
 Detta görs bäst i model() i routern till new.
+
+## 3 Skapa upp ett formulär
+
+Använda input-helpern för att skapa upp ett formulär där man fyller i title och body.
+
+     {{input value=model.title }}
+     {{textarea value=model.body}}
 
 
 ## 4 Spara modellen
