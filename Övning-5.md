@@ -88,6 +88,10 @@ Hämta modellen från parent
       this.modelFor('messages.message');
     }
 
+Återanvänder controllen
+
+    controllerName: 'messages.message.new'
+
 
 
 
