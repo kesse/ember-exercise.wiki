@@ -32,7 +32,7 @@ Uppdatera messages och skapa modeller som motsvara vad apierna returnerar.
 Lägg till fälten som i modellerna som finns i apit
 text Comment  
 
-     text: DS.attr('string)
+     text: DS.attr('string')
 
 
 Följande relationer finns:  
