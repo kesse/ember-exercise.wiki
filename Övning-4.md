@@ -26,6 +26,15 @@ Exempel: http://localhost:4200/api/messages
 ## 3 Skapa nya modeller
 Uppdatera messages och skapa modeller som motsvara vad apierna returnerar.
 
+    ember g model user
+    ember g model comment
+
+Lägg till fälten som i modellerna som finns i apit
+text Comment  
+
+     text: DS.attr('string)
+
+
 Följande relationer finns:  
 DS.belongsTo  
 DS.hasMany  
