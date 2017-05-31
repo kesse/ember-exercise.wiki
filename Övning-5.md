@@ -88,7 +88,7 @@ Lägg till actionen i routern
 
     actions: {
       save() {
-        this.get('model').save();
+        this.controller.get('model').save();
       }
     }
 
