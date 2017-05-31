@@ -92,6 +92,10 @@ Hämta modellen från parent
 
     controllerName: 'messages.message.new'
 
+    setupController: function(controller, model) {
+        this.controllerFor('message.message.new').set('model', model);
+    }
+
 
 
 
